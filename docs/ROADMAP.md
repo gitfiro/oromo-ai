@@ -554,7 +554,11 @@ LoRA or QLoRA may be used where appropriate, but parameter-efficient tuning does
 
 ## Phase 9 — OromoBench
 
-**Status: in development / expands alongside model work**
+**Status: v0.1 specification and item schema established; dataset and human-review workflow not yet built**
+
+The benchmark design is documented in [OromoBench v0.1](OROMOBENCH_SPEC.md). The item schema and zero-count manifest template are in `benchmarks/oromobench/v0.1/`. This is a design milestone only: no item collection, annotation, private test set, frozen benchmark, or leaderboard is claimed. The existing 1,503-record CPT validation set remains separate and must not be reused.
+
+The next OromoBench work is source/reviewer inventory, annotation-guide preparation, a small development-only pilot, and then contamination-audited held-out data. Do not rerun completed +4K model experiments as a substitute for benchmark construction.
 
 Evaluation categories:
 
@@ -570,7 +574,7 @@ Evaluation categories:
 - instruction following;
 - safety.
 
-Benchmark data must remain separated from training data.
+Benchmark data must remain separated from training data. See [the OromoBench specification](OROMOBENCH_SPEC.md) and [research evidence index](RESEARCH_EVIDENCE_INDEX.md).
 
 ---
 
