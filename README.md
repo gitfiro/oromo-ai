@@ -428,6 +428,9 @@ Detailed technical material lives in `docs/` rather than being duplicated in thi
 | [CPT Reproduction v0.2 Results](docs/CPT_RERUN_V0_2_RESULTS.md) | Exact three-way Oromo BPB results, rerun hashes, and next quality gate |
 | [CPT +4K Ablation Protocol](docs/CPT_4K_ABLATION_PROTOCOL.md) | Predeclared two-stage +4K comparison design and decision rules |
 | [CPT +4K Ablation Results](docs/CPT_4K_ABLATION_RESULTS.md) | Full +4K learning curve, retention result, preservation evidence, and candidate-selection outcome |
+| [Research Evidence Index](docs/RESEARCH_EVIDENCE_INDEX.md) | Existing +4K metrics, artifact hashes, evidence boundaries, and remaining preservation handoff |
+| [OromoBench v0.1 Specification](docs/OROMOBENCH_SPEC.md) | Benchmark tracks, splits, review, contamination controls, and release gates |
+| [OromoBench Item Schema](benchmarks/oromobench/v0.1/item.schema.json) | Machine-readable item contract; no benchmark items included |
 | [Evaluation](docs/EVALUATION.md) | OromoBench and normalized model-evaluation direction |
 | [Roadmap](docs/ROADMAP.md) | Project phases and current milestone |
 | [MADLAD License Decision](docs/sources/MADLAD_400_LICENSE_DECISION.md) | ODC-BY approval basis, attribution obligations, and scope limitations |

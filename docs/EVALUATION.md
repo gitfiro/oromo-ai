@@ -419,3 +419,10 @@ Oromo AI evaluation should remain:
 - resistant to cherry-picked examples.
 
 A new model or tokenizer should not replace a previous reference simply because a handful of outputs look better. Changes should be supported by frozen-set measurements and documented tradeoffs.
+
+
+## 8. OromoBench v0.1 implementation status
+
+The OromoBench v0.1 specification and item schema are established, but the dataset has not yet been collected, annotated, validated, or frozen. The manifest is deliberately design-only with zero placeholder counts. See [the benchmark specification](OROMOBENCH_SPEC.md), [item schema](../benchmarks/oromobench/v0.1/item.schema.json), and [research evidence index](RESEARCH_EVIDENCE_INDEX.md).
+
+The historical 1,503-record CPT validation set is not OromoBench data and must not be reused. New benchmark items require source/document-aware splits, provenance and rights review, exact/near-duplicate contamination checks, two independent qualified Afaan Oromoo reviewers where linguistic judgment is required, adjudication, and frozen task-specific scoring. Private-test prompts and references must remain outside this public repository. No new model leaderboard or OromoBench score should be reported until these gates are met.
