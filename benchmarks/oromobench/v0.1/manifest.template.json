@@ -1,0 +1,18 @@
+{
+  "benchmark": "OromoBench",
+  "version": "0.1.0",
+  "status": "design_only",
+  "created": "2026-12-21",
+  "schema": "item.schema.json",
+  "items": {"development": 0, "public_validation": 0, "private_test": 0},
+  "counts_are_placeholders": true,
+  "source_inventory_status": "not_started",
+  "review_status": "not_started",
+  "contamination_audit_status": "not_started",
+  "scoring_protocol_status": "draft",
+  "notes": [
+    "This template is not a dataset and contains no benchmark examples.",
+    "Do not change counts from zero until approved item files exist and are hashed.",
+    "Do not commit private-test prompts, references, or answers to this public repository."
+  ]
+}
