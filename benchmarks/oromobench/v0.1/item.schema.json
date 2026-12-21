@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OromoBench v0.1 item",
+  "description": "One benchmark item. This schema defines metadata and content shape; it does not imply that benchmark items have been collected or approved.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "task", "track", "split", "prompt", "review_status", "provenance", "scoring"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^OB-[A-Z0-9]+-[0-9]{5,}$"},
+    "task": {"type": "string", "enum": ["orthography", "morphology", "grammar", "vocabulary", "reading_comprehension", "summarization", "paraphrase", "dialect_variation", "translation_om_en", "translation_en_om", "knowledge", "reasoning", "instruction_following", "factuality", "safety"]},
+    "track": {"type": "string", "enum": ["controlled", "generative"]},
+    "split": {"type": "string", "enum": ["development", "public_validation", "private_test"]},
+    "language": {"type": "string", "enum": ["om", "en", "om-en", "en-om", "multilingual"]},
+    "prompt": {"type": "string", "minLength": 1},
+    "context": {"type": "string"},
+    "reference_answer": {"type": "string"},
+    "accepted_answers": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "rubric": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["dimension", "description"], "properties": {"dimension": {"type": "string"}, "description": {"type": "string"}, "weight": {"type": "number", "minimum": 0}}}},
+    "metadata": {"type": "object", "additionalProperties": false, "properties": {"domain": {"type": "string"}, "dialect_label": {"type": "string"}, "dialect_evidence": {"type": "string"}, "region_label": {"type": "string"}, "source_document_id": {"type": "string"}, "difficulty": {"type": "string", "enum": ["introductory", "intermediate", "advanced", "unrated"]}, "answerability": {"type": "string", "enum": ["answerable", "unanswerable", "ambiguous", "not_applicable"]}}},
+    "provenance": {"type": "object", "additionalProperties": false, "required": ["source_type", "source_id", "rights_status"], "properties": {"source_type": {"type": "string", "enum": ["originally_authored", "licensed_publication", "public_domain", "consented_contribution", "transformed_fictional", "other_reviewed"]}, "source_id": {"type": "string", "minLength": 1}, "citation": {"type": "string"}, "rights_status": {"type": "string", "enum": ["approved", "pending_review", "restricted", "rejected"]}, "attribution_required": {"type": "boolean"}, "notes": {"type": "string"}}},
+    "review_status": {"type": "string", "enum": ["draft", "language_reviewed", "adjudicated", "approved", "rejected", "quarantined"]},
+    "review": {"type": "object", "additionalProperties": false, "properties": {"reviewer_count": {"type": "integer", "minimum": 0}, "agreement": {"type": "string"}, "adjudication_note": {"type": "string"}, "review_guide_version": {"type": "string"}}},
+    "contamination": {"type": "object", "additionalProperties": false, "properties": {"exact_match_checked": {"type": "boolean"}, "near_duplicate_checked": {"type": "boolean"}, "training_overlap_status": {"type": "string", "enum": ["not_checked", "no_match_found", "possible_match", "confirmed_overlap", "not_applicable"]}, "audit_reference": {"type": "string"}}},
+    "scoring": {"type": "object", "additionalProperties": false, "required": ["method"], "properties": {"method": {"type": "string", "enum": ["exact_match", "accepted_answer", "classification", "structured_rubric", "human_pairwise", "human_rating", "task_specific"]}, "metric": {"type": "string"}, "rubric_version": {"type": "string"}, "normalization_version": {"type": "string"}}}
+  }
+}
